@@ -1,6 +1,8 @@
+import { apiFetch } from "./apiFetch.js";
+
 // Each field owns its debounce timer and request so editing one never cancels the other.
 export function createTeamSuggestions({
-    apiBaseUrl = '', onState, fetchImpl = fetch,
+    apiBaseUrl = '', onState, fetchImpl = apiFetch,
     setTimer = setTimeout, clearTimer = clearTimeout
 }) {
     let state = { value: '', selectedId: null, teams: [], loading: false, error: null, open: false, activeIndex: -1 };
