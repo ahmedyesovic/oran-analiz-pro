@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 const systemClock = {
   now: () => Date.now(),
   setTimeout: (callback, delay) => setTimeout(callback, delay),
@@ -23,7 +25,7 @@ function retryAfterTime(response, now) {
 }
 
 // Odds selection and the source H2H table have independent request lifetimes.
-export function createMatchRequests({ apiBaseUrl = '', onMatch, onHistory, onSelection, fetchImpl = fetch, clock = systemClock }) {
+export function createMatchRequests({ apiBaseUrl = '', onMatch, onHistory, onSelection, fetchImpl = apiFetch, clock = systemClock }) {
   const active = { match: null, history: null };
   const handlers = { match: onMatch, history: onHistory };
 
